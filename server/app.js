@@ -10,9 +10,14 @@ const app = express();
 app.use(
   cors({
     origin: (origin, callback) => {
-      const allowedOrigin =
-        process.env.CORS_ORIGIN || "https://event-management-systems-ten.vercel.app";
-      callback(null, !origin || origin === allowedOrigin);
+      const allowedOrigins = (
+        process.env.CORS_ORIGIN ||
+        "https://college-event-system-coral.vercel.app,https://event-management-systems-ten.vercel.app"
+      )
+        .split(",")
+        .map((allowedOrigin) => allowedOrigin.trim())
+        .filter(Boolean);
+      callback(null, !origin || allowedOrigins.includes(origin));
     },
   }),
 );

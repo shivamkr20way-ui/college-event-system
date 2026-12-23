@@ -31,8 +31,8 @@ A beginner-friendly Express and MongoDB REST API for managing college events, st
    The API listens on `http://localhost:5000` by default. Change `PORT` in `.env` to use another port.
 
    For browser clients hosted on another origin, set `CORS_ORIGIN` to the frontend's origin
-   (for example, `https://event-management-systems-ten.vercel.app`). The deployed frontend
-   origin is the default when `CORS_ORIGIN` is not set.
+   (for example, `https://college-event-system-coral.vercel.app`). Multiple origins can be
+   comma-separated. The current and previous deployed frontend origins are allowed by default.
 
 ## Sample events
 
